@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saifuddin | Digital Business Card</title>
+  <style>
+    /* ==========================================================================
+       1. BASE & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-dark: #070b14;
+      --bg-gradient: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 45%),
+                     radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.14), transparent 45%),
+                     linear-gradient(160deg, #0b1120 0%, #070b14 100%);
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --item-bg: rgba(30, 41, 59, 0.65);
+      --item-hover: rgba(51, 65, 85, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #22c55e;
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       2. MAIN CARD CONTAINER
+       ========================================================================== */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle top accent bar */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #818cf8);
+    }
+
+    /* ==========================================================================
+       3. PROFILE HEADER & PHOTO FRAME
+       ========================================================================== */
+    .profile-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .photo-ring {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 16px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #34d399, #818cf8);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #1e293b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #0f172a;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 58%;
+      height: 58%;
+      color: #64748b;
+    }
+
+    .profile-name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .profile-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       4. QUICK ACTION ICON ROW (CALL, WHATSAPP, EMAIL)
+       ========================================================================== */
+    .quick-actions {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-btn:hover,
+    .quick-btn:active {
+      transform: translateY(-3px);
+      color: var(--text-primary);
+    }
+
+    .quick-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .quick-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .bg-call { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .bg-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .bg-email { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+    .bg-instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .bg-facebook { background: linear-gradient(135deg, #1877f2, #0d5bd9); }
+
+    /* ==========================================================================
+       5. FULL-WIDTH CONTACT LIST BUTTONS
+       ========================================================================== */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--item-bg);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover,
+    .link-card:active {
+      background: var(--item-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .link-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .link-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .link-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .link-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      width: 18px;
+      height: 18px;
+      color: #64748b;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       6. PRIMARY CTA BUTTONS (SAVE CONTACT & SHARE)
+       ========================================================================== */
+    .cta-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==========================================================================
+       7. TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       8. PRINT / CLICKABLE PDF EXPORT STYLES (FOR GOOGLE DRIVE SHARING)
+       ========================================================================== */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      @page {
+        margin: 10mm;
+      }
+
+      body {
+        background: #0b1120 !important;
+        padding: 0;
+        min-height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: #0f172a !important;
+        backdrop-filter: none;
+        margin: 0 auto;
+        page-break-inside: avoid;
+      }
+
+      /* Hide interactive JS-only buttons in PDF export */
+      .cta-group,
+      .toast {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card" role="region" aria-label="Digital Business Card">
+
+    <!-- =======================================================================
+         PROFILE HEADER (EDIT PHOTO, NAME, AND SUBTITLE HERE)
+         ======================================================================= -->
+    <header class="profile-header">
+      <div class="photo-ring">
+        <div class="photo-inner">
+          <!--
+            HOW TO ADD YOUR PHOTO:
+            1. Delete or comment out the <svg> placeholder below.
+            2. Uncomment the <img> tag below and replace "YOUR_PHOTO_URL_OR_BASE64_HERE"
+               with your image URL or Base64 data URI (e.g., data:image/jpeg;base64,...).
+          -->
+
+          <!-- <img src="YOUR_PHOTO_URL_OR_BASE64_HERE" alt="Saifuddin" /> -->
+
+          <svg class="photo-placeholder" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- EDIT YOUR NAME HERE -->
+      <h1 class="profile-name">Saifuddin</h1>
+
+      <!-- EDIT YOUR TITLE / BUSINESS NAME HERE -->
+      <p class="profile-subtitle">[Add Your Title / Business Name Here]</p>
+    </header>
+
+    <!-- =======================================================================
+         QUICK ACTION ROW (ONE-TAP CALL, WHATSAPP, EMAIL)
+         ======================================================================= -->
+    <nav class="quick-actions" aria-label="Quick Contact Actions">
+      <a href="tel:+919961888785" class="quick-btn" aria-label="Call Saifuddin">
+        <span class="quick-icon bg-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </span>
+        <span>Call</span>
+      </a>
+
+      <a href="https://wa.me/919961888785" target="_blank" rel="noopener noreferrer" class="quick-btn" aria-label="WhatsApp Saifuddin">
+        <span class="quick-icon bg-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+        </span>
+        <span>WhatsApp</span>
+      </a>
+
+      <a href="mailto:pksaifuddin@gmail.com" class="quick-btn" aria-label="Email Saifuddin">
+        <span class="quick-icon bg-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </span>
+        <span>Email</span>
+      </a>
+    </nav>
+
+    <!-- =======================================================================
+         FULL-WIDTH CLICKABLE CONTACT LINKS
+         ======================================================================= -->
+    <section class="links-list" aria-label="Contact Links">
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/919961888785" target="_blank" rel="noopener noreferrer" class="link-card">
+        <span class="link-badge bg-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-5-4.35-5.15-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+        </span>
+        <div class="link-info">
+          <div class="link-label">WhatsApp</div>
+          <div class="link-value">+91 9961888785</div>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <!-- Mobile / Call -->
+      <a href="tel:+919961888785" class="link-card">
+        <span class="link-badge bg-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </span>
+        <div class="link-info">
+          <div class="link-label">Mobile</div>
+          <div class="link-value">+91 9961888785</div>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:pksaifuddin@gmail.com" class="link-card">
+        <span class="link-badge bg-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </span>
+        <div class="link-info">
+          <div class="link-label">Email</div>
+          <div class="link-value">pksaifuddin@gmail.com</div>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/saifuddinazhicode?fqnt=MXdtcHdpdm5kbWpvdg%3D%3D" target="_blank" rel="noopener noreferrer" class="link-card">
+        <span class="link-badge bg-instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+        </span>
+        <div class="link-info">
+          <div class="link-label">Instagram</div>
+          <div class="link-value">@saifuddinazhicode</div>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/share/1A6rQ3kKU3/" target="_blank" rel="noopener noreferrer" class="link-card">
+        <span class="link-badge bg-facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+        </span>
+        <div class="link-info">
+          <div class="link-label">Facebook</div>
+          <div class="link-value">Connect on Facebook</div>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+    </section>
+
+    <!-- =======================================================================
+         ACTION BUTTONS: SAVE CONTACT (VCARD) & SHARE CARD
+         ======================================================================= -->
+    <div class="cta-group">
+      <button type="button" class="btn btn-primary" onclick="downloadVCard()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" x2="19" y1="8" y2="14"/>
+          <line x1="22" x2="16" y1="11" y2="11"/>
+        </svg>
+        Save Contact
+      </button>
+
+      <button type="button" class="btn btn-secondary" onclick="shareCard()" aria-label="Share Business Card" title="Share Card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/>
+          <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+        </svg>
+        Share
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * Shows a brief toast notification at the bottom of the screen.
+     * @param {string} message
+     */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    /**
+     * Generates and downloads a standard vCard (.vcf) file for Saifuddin.
+     */
+    function downloadVCard() {
+      try {
+        const vCardData = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:;Saifuddin;;;",
+          "FN:Saifuddin",
+          "TEL;TYPE=CELL,VOICE:+919961888785",
+          "EMAIL;TYPE=INTERNET:pksaifuddin@gmail.com",
+          "URL;TYPE=Instagram:https://www.instagram.com/saifuddinazhicode?fqnt=MXdtcHdpdm5kbWpvdg%3D%3D",
+          "URL;TYPE=Facebook:https://www.facebook.com/share/1A6rQ3kKU3/",
+          "END:VCARD"
+        ].join("\r\n");
+
+        const blob = new Blob([vCardData], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Saifuddin_Contact.vcf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast("Contact card (.vcf) downloaded!");
+      } catch (err) {
+        showToast("Could not download contact.");
+      }
+    }
+
+    /**
+     * Copies text to clipboard using a reliable fallback method.
+     * @param {string} text
+     */
+    function copyToClipboard(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Link copied to clipboard!");
+      } catch (err) {
+        showToast("Unable to copy link.");
+      }
+      document.body.removeChild(textArea);
+    }
+
+    /**
+     * Shares the card using the Web Share API, falling back to copying the URL.
+     */
+    async function shareCard() {
+      const shareData = {
+        title: "Saifuddin | Digital Business Card",
+        text: "Connect with Saifuddin — Call, WhatsApp, Email, Instagram & Facebook.",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          // If user cancels share sheet, do nothing
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      copyToClipboard(window.location.href);
+    }
+  </script>
+</body>
+</html>
